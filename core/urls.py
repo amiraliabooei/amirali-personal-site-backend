@@ -17,7 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import ContactMessagesViewSet
+from .views import (
+    ContactMessagesViewSet, PageElementViewSet, SkillsViewSet,
+    ProjectsViewSet, FooterSocialNetworksViewSet
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -26,6 +29,10 @@ urlpatterns = [
 
 router = DefaultRouter()
 router.register(r'contact', ContactMessagesViewSet)
+router.register(r'page-elements', PageElementViewSet)
+router.register(r'skills', SkillsViewSet)
+router.register(r'projects', ProjectsViewSet)
+router.register(r'footer-socials', FooterSocialNetworksViewSet)
 
 urlpatterns = [
     path('api/', include(router.urls)),
