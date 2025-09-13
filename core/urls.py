@@ -19,7 +19,7 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from .views import (
     ContactMessagesViewSet, PageElementViewSet, SkillsViewSet,
-    ProjectsViewSet, FooterSocialNetworksViewSet
+    ProjectsViewSet, FooterSocialNetworksViewSet, SocialNetworksViewSet
 )
 
 urlpatterns = [
@@ -33,6 +33,7 @@ router.register(r'page-elements', PageElementViewSet)
 router.register(r'skills', SkillsViewSet)
 router.register(r'projects', ProjectsViewSet)
 router.register(r'footer-socials', FooterSocialNetworksViewSet)
+router.register(r'socials', SocialNetworksViewSet)
 
 urlpatterns = [
     path('api/', include(router.urls)),

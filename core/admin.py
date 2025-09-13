@@ -1,11 +1,11 @@
 from django.contrib import admin
 
 # Register your models here.
-from .models import ContactMessages, PageElement, Skills, Projects, FooterSocialNetworks
+from .models import ContactMessages, PageElement, Skills, Projects, FooterSocialNetworks, SocialNetworks
 
 @admin.register(ContactMessages)
 class ContactMessagesAdmin(admin.ModelAdmin):
-    list_display = ('name', 'email', 'phone', 'date')
+    list_display = ('name', 'email', 'phone', 'date', 'message')
     ordering = ('-date',)
 
 @admin.register(PageElement)
@@ -23,3 +23,8 @@ class ProjectsAdmin(admin.ModelAdmin):
 @admin.register(FooterSocialNetworks)
 class FooterSocialNetworksAdmin(admin.ModelAdmin):
     list_display = ('name', 'link')
+
+
+@admin.register(SocialNetworks)
+class SocialNetworksAdmin(admin.ModelAdmin):
+    list_display = ('name', 'Link')
