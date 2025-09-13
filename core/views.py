@@ -7,9 +7,19 @@ from .serializers import (
 )
 # from rest_framework import permissions
 
+class AllowPostAnyUser(permissions.BasePermission):
+
+
+    def has_permission(self, request, view):
+        if request.method == 'POST':
+            return True
+        return request.user and request.user.is_staff
+
+
 class ContactMessagesViewSet(viewsets.ModelViewSet):
     queryset = ContactMessages.objects.all().order_by('-date')
     serializer_class = ContactMessageSerializer
+    permission_classes = [AllowPostAnyUser]
     # permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
 class PageElementViewSet(viewsets.ModelViewSet):
