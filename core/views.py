@@ -1,9 +1,9 @@
 from django.shortcuts import render
 from rest_framework import viewsets, permissions
-from .models import ContactMessages, PageElement, Skills, Projects, FooterSocialNetworks, SocialNetworks
+from .models import ContactMessages, PageElement, Skills, Projects, FooterSocialNetworks, SocialNetworks, resumeLink
 from .serializers import (
     ContactMessageSerializer, PageElementSerializer, SkillsSerializer,
-    ProjectsSerializer, FooterSocialNetworksSerializer, SocialNetworksSerializer
+    ProjectsSerializer, FooterSocialNetworksSerializer, SocialNetworksSerializer, ResumeLinkSerializer
 )
 # from rest_framework import permissions
 
@@ -45,4 +45,9 @@ class FooterSocialNetworksViewSet(viewsets.ModelViewSet):
 class SocialNetworksViewSet(viewsets.ModelViewSet):
     queryset = SocialNetworks.objects.all()
     serializer_class = SocialNetworksSerializer
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+
+class ResumeLinkViewSet(viewsets.ModelViewSet):
+    queryset = resumeLink.objects.all()
+    serializer_class = ResumeLinkSerializer
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]

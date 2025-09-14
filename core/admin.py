@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 # Register your models here.
-from .models import ContactMessages, PageElement, Skills, Projects, FooterSocialNetworks, SocialNetworks
+from .models import ContactMessages, PageElement, Skills, Projects, FooterSocialNetworks, SocialNetworks, resumeLink
 
 @admin.register(ContactMessages)
 class ContactMessagesAdmin(admin.ModelAdmin):
@@ -28,3 +28,7 @@ class FooterSocialNetworksAdmin(admin.ModelAdmin):
 @admin.register(SocialNetworks)
 class SocialNetworksAdmin(admin.ModelAdmin):
     list_display = ('name', 'Link')
+
+@admin.register(resumeLink)
+class ResumeLinkAdmin(admin.ModelAdmin):
+    list_display = ('id', 'Link')

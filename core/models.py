@@ -51,3 +51,5 @@ class SocialNetworks(models.Model):
     name = models.CharField(max_length=225)
     Link = models.TextField()
 
+class resumeLink(models.Model):
+    Link = models.TextField()

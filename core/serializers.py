@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import ContactMessages, Skills, Projects, PageElement, FooterSocialNetworks, SocialNetworks
+from .models import ContactMessages, Skills, Projects, PageElement, FooterSocialNetworks, SocialNetworks, resumeLink
 
 class ContactMessageSerializer(serializers.ModelSerializer):
     class Meta:
@@ -28,4 +28,9 @@ class FooterSocialNetworksSerializer(serializers.ModelSerializer):
 class SocialNetworksSerializer(serializers.ModelSerializer):
     class Meta:
         model = SocialNetworks
+        fields = '__all__'
+
+class ResumeLinkSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = resumeLink
         fields = '__all__'
