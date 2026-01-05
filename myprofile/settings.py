@@ -12,6 +12,9 @@ https://docs.djanggoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 import os
+import pymysql
+pymysql.install_as_MySQLdb()
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -26,7 +29,7 @@ SECRET_KEY = 'django-insecure-bz1_3knfg(+ieh4cle5^--i+i6k8r7zf*1k%xyd%y+gi90chyg
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ["Abooei.ir"]
+ALLOWED_HOSTS = ["Abooei.ir",'127.0.0.1', 'localhost', 'astracard.ir']
 
 
 # Application definition
@@ -86,10 +89,12 @@ DATABASES = {
         'NAME': 'profile_backend',
         'USER': 'root',
         'PASSWORD': '',
-        'HOST': '127.0.0.1',
+        'HOST': 'localhost',
         'PORT': '3306',
-         }
+    }
 }
+
+
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
